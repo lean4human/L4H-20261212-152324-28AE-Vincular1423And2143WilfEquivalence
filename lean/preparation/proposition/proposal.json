@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove that the vincular patterns $14\\text{-}2\\text{-}3$ and $2\\text{-}14\\text{-}3$ are Wilf-equivalent. Equivalently, determine whether the following equality holds.\n\n$$A_n(14\\text{-}2\\text{-}3)=A_n(2\\text{-}14\\text{-}3)\\qquad\\text{for every integer }n\\ge 0.$$",
+      "id": "wilf-equivalence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    Nat.card {π : Equiv.Perm (Fin n) // ¬ containsVincular1423 π} =\n      Nat.card {π : Equiv.Perm (Fin n) // ¬ containsVincular2143 π}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $A_n(P)$ is the number of permutations of $\\{1,\\dots,n\\}$ avoiding the single pattern $P$. For $n=0$, use the empty permutation.",
+      "id": "avoidance-and-length-zero",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    Nat.card {π : Equiv.Perm (Fin n) // ¬ containsVincular1423 π} =\n      Nat.card {π : Equiv.Perm (Fin n) // ¬ containsVincular2143 π}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\pi$ be a permutation of $\\{1,\\dots,n\\}$. An occurrence of either pattern uses indices $1\\le i<j<k<\\ell\\le n$. For $14\\text{-}2\\text{-}3$ it must satisfy $j=i+1$ and $\\pi_i<\\pi_k<\\pi_\\ell<\\pi_j$. For $2\\text{-}14\\text{-}3$ it must satisfy $k=j+1$ and $\\pi_j<\\pi_i<\\pi_\\ell<\\pi_k$. Each dash allows any positive gap between the corresponding indices, including a gap of one.",
+      "id": "ordered-positions-and-dashes",
+      "lean_fragment": "def containsVincular1423 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ a b c d : Fin n,\n    a < b ∧ b < c ∧ c < d ∧ b.val = a.val + 1 ∧\n      π a < π c ∧ π c < π d ∧ π d < π b\n\ndef containsVincular2143 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ a b c d : Fin n,\n    a < b ∧ b < c ∧ c < d ∧ c.val = b.val + 1 ∧\n      π b < π a ∧ π a < π d ∧ π d < π c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $14\\text{-}2\\text{-}3$ it must satisfy $j=i+1$ and $\\pi_i<\\pi_k<\\pi_\\ell<\\pi_j$.",
+      "id": "occurrence-with-initial-adjacency",
+      "lean_fragment": "def containsVincular1423 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ a b c d : Fin n,\n    a < b ∧ b < c ∧ c < d ∧ b.val = a.val + 1 ∧\n      π a < π c ∧ π c < π d ∧ π d < π b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $2\\text{-}14\\text{-}3$ it must satisfy $k=j+1$ and $\\pi_j<\\pi_i<\\pi_\\ell<\\pi_k$.",
+      "id": "occurrence-with-middle-adjacency",
+      "lean_fragment": "def containsVincular2143 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ a b c d : Fin n,\n    a < b ∧ b < c ∧ c < d ∧ c.val = b.val + 1 ∧\n      π b < π a ∧ π a < π d ∧ π d < π c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4079053b56d60eb189d63118c944493807e20932",
+  "reading": {
+    "en": {
+      "contribution": "The target states the equality of the two avoidance counts for every length. It spells out the prescribed adjacent positions and the relative order of the four entries in each pattern.",
+      "credit": "Andrew M. Baxter and Mark Shattuck posed the conjecture and proved the equivalence obtained by swapping the initial adjacent entries, which also gives the final adjacency representative by reversal. They cite Anisse Kasraoui for the equivalence obtained by swapping the middle adjacent entries. Nicholas Beaton and Nathan Britt restate the question connecting these two groups.",
+      "motivation": "The conjecture asks whether two known groups of vincular patterns of length four have the same avoidance counts at every permutation length.",
+      "statement": "Prove or disprove that the vincular patterns $14\\text{-}2\\text{-}3$ and $2\\text{-}14\\text{-}3$ are Wilf-equivalent. Equivalently, determine whether the following equality holds.\n\n$$A_n(14\\text{-}2\\text{-}3)=A_n(2\\text{-}14\\text{-}3)\\qquad\\text{for every integer }n\\ge 0.$$\n\nHere $A_n(P)$ is the number of permutations of $\\{1,\\dots,n\\}$ avoiding the single pattern $P$. For $n=0$, use the empty permutation.",
+      "title": "Baxter–Shattuck Conjecture Twenty-Two, Part Two, on Wilf equivalence of vincular patterns"
+    },
+    "zh": {
+      "contribution": "冻结目标陈述两个模式在所有排列长度下的避免计数等式，并分别列出每个模式要求相邻的位置和四个取值的相对顺序。",
+      "credit": "Andrew M. Baxter 与 Mark Shattuck 提出这一猜想，并证明了交换开头两个相邻项所得的组内等价，再由反转得到相邻项在末尾的代表。他们将交换中间两个相邻项的组内等价归于 Anisse Kasraoui。Nicholas Beaton 与 Nathan Britt 重述了连接这两组模式的问题。",
+      "motivation": "这个猜想问两组各自已知等价的四项邻接模式，是否在每个排列长度下都具有相同的避免计数。",
+      "statement": "证明或否证邻接模式 $14\\text{-}2\\text{-}3$ 和 $2\\text{-}14\\text{-}3$ 的 Wilf 等价，即判断对每个整数 $n\\ge 0$ 是否都有\n\n$$A_n(14\\text{-}2\\text{-}3)=A_n(2\\text{-}14\\text{-}3),$$\n\n其中 $A_n(P)$ 表示 $\\{1,\\dots,n\\}$ 的排列中避免单个模式 $P$ 的排列数。$n=0$ 时取空排列。",
+      "title": "Baxter 与 Shattuck 关于邻接模式 Wilf 等价的猜想二十二第二项"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-152324-28AE-Vincular1423And2143WilfEquivalence",
+  "review_scope": {
+    "boundary_cases": "The empty permutation gives one avoider on both sides at length zero. All permutations avoid both patterns at lengths one through three because four distinct positions cannot be chosen.",
+    "correspondence": {
+      "conclusion": "For every nonnegative permutation length, the number of permutations avoiding the first pattern equals the number avoiding the second.",
+      "correspondence": "Shifting the one-based positions and values down by one identifies them with the finite Lean type. This preserves order and the difference of one between adjacent indices. The finite subtype cardinalities therefore give the two counts.",
+      "definitions": "Section One defines an occurrence by its order type and prescribed positional adjacencies. Avoidance means absence of such an occurrence, and Wilf equivalence means equal avoidance counts at every length.",
+      "hypotheses": "The ambient objects are permutations of a finite linearly ordered set. The only occurrence restrictions are the four ordered positions, the designated adjacency and the relevant value order.",
+      "reviewer": "site-review-GJaflT4jD7cvFYVRLhSvyk-Xs7UexGeji8nunBwUGh8",
+      "scope": "The universal cardinality equality captures the original second item and the unresolved equality connecting the two known pairs in the later four-pattern restatement. A proof or a length with unequal counts settles the target.",
+      "source_statement": "Conjecture Twenty-Two, second item, on printed page forty-three of the journal article asks for Wilf equivalence between the two displayed vincular patterns."
+    },
+    "dependencies": "The Lean file imports Mathlib for finite permutations and cardinality. The positive target is defined directly from the occurrence predicates and carries no assumed Wilf equivalence.",
+    "domains": "The length ranges over the natural numbers, both occurrence predicates take a permutation of the finite type of that size, and each of the four witnesses is a position in that same type.",
+    "nonvacuity": "Four positions exist from length four onward. At length four, the permutation with the relative order of each pattern realizes that pattern, while the increasing permutation avoids both.",
+    "preparer": "site-publication-4079053b56d60eb189d63118c944493807e20932",
+    "reviewer": "site-review-GJaflT4jD7cvFYVRLhSvyk-Xs7UexGeji8nunBwUGh8",
+    "source_sha256": "7a0597cda0305018df7062681e8cb2de6525effef58007121fbe3c863b823d98",
+    "target_digest": "6d986972adb0342995175039ffd6dccd151652d1ccf40050a7fa5889304e2692"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrew M. Baxter",
+      "Mark Shattuck"
+    ],
+    "locator": "Section Six, Future Work, printed page forty-three, Conjecture Twenty-Two, second item.",
+    "path": "README.md",
+    "prior_credit": "Andrew M. Baxter and Mark Shattuck posed the conjecture and proved the equality obtained by swapping the initial adjacent entries. Reversing positions in that swapped pattern gives the final-adjacency representative. Baxter and Shattuck credit Anisse Kasraoui for the equality within the middle-adjacency pair. Nicholas Beaton and Nathan Britt restate the conjecture as an equality of counts across these two pairs.",
+    "revision": "4079053b56d60eb189d63118c944493807e20932",
+    "sha256": "7a0597cda0305018df7062681e8cb2de6525effef58007121fbe3c863b823d98"
+  },
+  "source_digest": "7a0597cda0305018df7062681e8cb2de6525effef58007121fbe3c863b823d98",
+  "sources": {
+    "README.md": {
+      "sha256": "7a0597cda0305018df7062681e8cb2de6525effef58007121fbe3c863b823d98"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef containsVincular1423 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ a b c d : Fin n,\n    a < b ∧ b < c ∧ c < d ∧ b.val = a.val + 1 ∧\n      π a < π c ∧ π c < π d ∧ π d < π b\n\ndef containsVincular2143 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ a b c d : Fin n,\n    a < b ∧ b < c ∧ c < d ∧ c.val = b.val + 1 ∧\n      π b < π a ∧ π a < π d ∧ π d < π c\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    Nat.card {π : Equiv.Perm (Fin n) // ¬ containsVincular1423 π} =\n      Nat.card {π : Equiv.Perm (Fin n) // ¬ containsVincular2143 π}\n",
+    "state": "preparing",
+    "target_digest": "6d986972adb0342995175039ffd6dccd151652d1ccf40050a7fa5889304e2692"
+  },
+  "target_id": "proposition"
+}

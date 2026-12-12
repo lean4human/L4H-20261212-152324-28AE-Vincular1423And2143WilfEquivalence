@@ -24,6 +24,30 @@
           "value": "这个猜想问两组各自已知等价的四项邻接模式是否属于同一个 Wilf 类。解答将确定两组模式在每个排列长度下的避免计数是否都相同。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty permutation gives one avoider on both sides at length zero. All permutations avoid both patterns at lengths one through three because four distinct positions cannot be chosen.",
+        "correspondence": {
+          "conclusion": "For every nonnegative permutation length, the number of permutations avoiding the first pattern equals the number avoiding the second.",
+          "correspondence": "Shifting the one-based positions and values down by one identifies them with the finite Lean type. This preserves order and the difference of one between adjacent indices. The finite subtype cardinalities therefore give the two counts.",
+          "definitions": "Section One defines an occurrence by its order type and prescribed positional adjacencies. Avoidance means absence of such an occurrence, and Wilf equivalence means equal avoidance counts at every length.",
+          "hypotheses": "The ambient objects are permutations of a finite linearly ordered set. The only occurrence restrictions are the four ordered positions, the designated adjacency and the relevant value order.",
+          "reviewer": "site-review-GJaflT4jD7cvFYVRLhSvyk-Xs7UexGeji8nunBwUGh8",
+          "scope": "The universal cardinality equality captures the original second item and the unresolved equality connecting the two known pairs in the later four-pattern restatement. A proof or a length with unequal counts settles the target.",
+          "source_statement": "Conjecture Twenty-Two, second item, on printed page forty-three of the journal article asks for Wilf equivalence between the two displayed vincular patterns."
+        },
+        "dependencies": "The Lean file imports Mathlib for finite permutations and cardinality. The positive target is defined directly from the occurrence predicates and carries no assumed Wilf equivalence.",
+        "domains": "The length ranges over the natural numbers, both occurrence predicates take a permutation of the finite type of that size, and each of the four witnesses is a position in that same type.",
+        "evidence": {
+          "audit_sha256": "eecbeb397bb4896e373107bd84eb9d34f27945212b404174873d17fd935eed7c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "09aaac3c1b9105e2dd720a7eac693607f8b629569ce840a7dba4e0c60692f48f"
+        },
+        "nonvacuity": "Four positions exist from length four onward. At length four, the permutation with the relative order of each pattern realizes that pattern, while the increasing permutation avoids both.",
+        "preparer": "site-publication-4079053b56d60eb189d63118c944493807e20932",
+        "reviewer": "site-review-GJaflT4jD7cvFYVRLhSvyk-Xs7UexGeji8nunBwUGh8",
+        "source_sha256": "7a0597cda0305018df7062681e8cb2de6525effef58007121fbe3c863b823d98",
+        "target_digest": "6d986972adb0342995175039ffd6dccd151652d1ccf40050a7fa5889304e2692"
+      },
       "source": {
         "authors": [
           "Andrew M. Baxter",
@@ -35,7 +59,7 @@
         "revision": "4079053b56d60eb189d63118c944493807e20932",
         "sha256": "7a0597cda0305018df7062681e8cb2de6525effef58007121fbe3c863b823d98"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6d986972adb0342995175039ffd6dccd151652d1ccf40050a7fa5889304e2692"
     }
   }

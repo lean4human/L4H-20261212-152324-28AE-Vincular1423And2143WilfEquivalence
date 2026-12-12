@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero is included and gives equal counts of one. Lengths one through three also belong to the universal assertion.",
+      "clause": "wilf-equivalence",
+      "conclusion": "The proposition equates the two natural-number counts at each length, in the order of the two patterns in the original second item.",
+      "definitions": "Both sides count finite subtypes of all permutations of the chosen size, with the designated occurrence predicate negated.",
+      "dependencies": "The target uses the two occurrence definitions in this file and the Mathlib permutation type and natural-number cardinality.",
+      "hypotheses": "The conjecture makes the assertion at each length without any further hypothesis on the length or on its entire permutation set.",
+      "nonvacuity": "At length four and beyond a permutation can contain one of the patterns, so the two subtype cardinalities describe genuine restrictions.",
+      "quantifiers": "The outer universal binder ranges over every natural number, exactly the nonnegative lengths in Section One.",
+      "scope_and_credit": "Andrew M. Baxter and Mark Shattuck posed the second item. The later four-pattern chain expresses the same remaining equality by the two established pairwise equivalences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the finite domain is empty and has one self-equivalence. There are no witnesses for either occurrence in the empty domain.",
+      "clause": "avoidance-and-length-zero",
+      "conclusion": "Each natural-number cardinality is the displayed avoidance count for its own pattern and the chosen length.",
+      "definitions": "A single-pattern avoiding permutation is an element of the permutation type with the negation of that pattern occurrence predicate.",
+      "dependencies": "The identification uses finite self-equivalences of the size-indexed domain and the cardinality of a finite subtype.",
+      "hypotheses": "The two subtypes share the underlying permutation domain and each imposes the absence of its own single specified pattern.",
+      "nonvacuity": "The increasing permutation belongs to both avoiding subtypes at every length because both patterns require an inversion among their four entries.",
+      "quantifiers": "For each length, each cardinality ranges over all permutations of the same finite domain, including its unique empty permutation at length zero.",
+      "scope_and_credit": "This specializes the single-pattern avoidance notation and all-length convention in the first section of Baxter and Shattuck.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Four strictly increasing positions cannot be chosen at lengths zero through three, so both occurrence predicates are false there.",
+      "clause": "ordered-positions-and-dashes",
+      "conclusion": "Every dashed neighboring pair of selected positions may have any positive difference, including one. Both predicates impose exactly the prescribed position restrictions.",
+      "definitions": "Increasing finite indices correspond to strictly increasing one-based positions by adding one. The value order is preserved by the same shift.",
+      "dependencies": "The finite type supplies the position bounds and order. Its natural-number value supports the successor equation without modular arithmetic.",
+      "hypotheses": "The chain of three strict index inequalities orders all four positions. The single successor equation in each definition prescribes the adjacency indicated by the absence of a dash.",
+      "nonvacuity": "At length four the only increasing choice consists of all four positions, making each of the prescribed successor equations attainable.",
+      "quantifiers": "For each permutation both occurrence definitions existentially choose four positions, each in the same size-indexed finite domain.",
+      "scope_and_credit": "The shared indexing and gap rules specialize the definition of a vincular occurrence in Section One of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness requires at least four available positions. At length four the unique index choice detects only the permutation in this rank order.",
+      "clause": "occurrence-with-initial-adjacency",
+      "conclusion": "The values at positions one, three, four and two in the occurrence are strictly increasing, giving exactly the rank pattern beginning with the adjacent first and fourth ranks.",
+      "definitions": "The four selected values have ranks first, fourth, second and third, and the first two selected positions are adjacent.",
+      "dependencies": "The Lean predicate uses the order and natural-number values of finite indices and evaluates the permutation at the four chosen positions.",
+      "hypotheses": "The second position is the successor of the first. The third follows the second and the fourth follows the third with unrestricted positive gaps.",
+      "nonvacuity": "At length four the permutation whose entries have ranks first, fourth, second and third witnesses this occurrence at its four positions.",
+      "quantifiers": "The predicate existentially chooses four ordered positions of an arbitrary permutation of the fixed size.",
+      "scope_and_credit": "This is the initial adjacency pattern on the left of Baxter and Shattuck’s second item. Theorem Twenty deals with its equality to the initial-swapped pattern.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness requires at least four available positions. At length four the unique index choice detects only the permutation in this rank order.",
+      "clause": "occurrence-with-middle-adjacency",
+      "conclusion": "The values at positions two, one, four and three in the occurrence are strictly increasing, giving exactly the rank pattern with adjacent first and fourth ranks in the middle.",
+      "definitions": "The four selected values have ranks second, first, fourth and third, and the second and third selected positions are adjacent.",
+      "dependencies": "The Lean predicate uses the same finite domain as the first occurrence, with the successor equation applied to its middle positions.",
+      "hypotheses": "The third position is the successor of the second. The first and second positions and the third and fourth positions can have any positive gap.",
+      "nonvacuity": "At length four the permutation whose entries have ranks second, first, fourth and third witnesses this occurrence at its four positions.",
+      "quantifiers": "The predicate existentially chooses four ordered positions of an arbitrary permutation of the fixed size.",
+      "scope_and_credit": "This is the middle adjacency pattern on the right of Baxter and Shattuck’s second item. They cite Kasraoui for its equivalence with the middle-swapped pattern.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "09aaac3c1b9105e2dd720a7eac693607f8b629569ce840a7dba4e0c60692f48f",
+  "repository": "lean4human/L4H-20261212-152324-28AE-Vincular1423And2143WilfEquivalence",
+  "reviewer_operation": "site-review-GJaflT4jD7cvFYVRLhSvyk-Xs7UexGeji8nunBwUGh8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Baxter and Shattuck’s Conjecture Twenty-Two, second item, together with their first-section definitions, gives the complete obligation. The clauses cover both position and value orders, both prescribed adjacencies and all unprescribed gaps, the negation of occurrence for each single pattern, and equality of the two finite counts over every nonnegative length. One-based positions and values become the finite Lean type after subtracting one. The same indexing handles the unique empty permutation. The first item is a separate conjecture. Beaton and Britt’s later four-pattern chain adds the two known within-pair equivalences and leaves precisely this cross-pair equality to be settled.",
+  "source_digest": "7a0597cda0305018df7062681e8cb2de6525effef58007121fbe3c863b823d98",
+  "target_id": "proposition"
+}
