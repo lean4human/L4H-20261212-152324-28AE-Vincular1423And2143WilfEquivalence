@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-152324-28AE-Vincular1423And2143WilfEquivalence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that the vincular patterns $14\\text{-}2\\text{-}3$ and $2\\text{-}14\\text{-}3$ are Wilf-equivalent. Equivalently, determine whether the following equality holds.\n\n$$A_n(14\\text{-}2\\text{-}3)=A_n(2\\text{-}14\\text{-}3)\\qquad\\text{for every integer }n\\ge 0.$$\n\nHere $A_n(P)$ is the number of permutations of $\\{1,\\dots,n\\}$ avoiding the single pattern $P$. For $n=0$, use the empty permutation.",
+          "title": "Baxter–Shattuck Conjecture Twenty-Two, Part Two, on Wilf equivalence of vincular patterns",
+          "value": "The conjecture asks whether two known pairs of length-four vincular patterns belong to a single Wilf class. An answer determines whether the two pairs have identical avoidance counts in every length."
+        },
+        "zh": {
+          "statement": "证明或否证邻接模式 $14\\text{-}2\\text{-}3$ 和 $2\\text{-}14\\text{-}3$ 的 Wilf 等价，即判断对每个整数 $n\\ge 0$ 是否都有\n\n$$A_n(14\\text{-}2\\text{-}3)=A_n(2\\text{-}14\\text{-}3),$$\n\n其中 $A_n(P)$ 表示 $\\{1,\\dots,n\\}$ 的排列中避免单个模式 $P$ 的排列数。$n=0$ 时取空排列。",
+          "title": "Baxter 与 Shattuck 关于邻接模式 Wilf 等价的猜想二十二第二项",
+          "value": "这个猜想问两组各自已知等价的四项邻接模式是否属于同一个 Wilf 类。解答将确定两组模式在每个排列长度下的避免计数是否都相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrew M. Baxter",
+          "Mark Shattuck"
+        ],
+        "locator": "Section Six, Future Work, printed page forty-three, Conjecture Twenty-Two, second item.",
+        "path": "README.md",
+        "prior_credit": "Andrew M. Baxter and Mark Shattuck posed the conjecture and proved the equality obtained by swapping the initial adjacent entries. Reversing positions in that swapped pattern gives the final-adjacency representative. Baxter and Shattuck credit Anisse Kasraoui for the equality within the middle-adjacency pair. Nicholas Beaton and Nathan Britt restate the conjecture as an equality of counts across these two pairs.",
+        "revision": "4079053b56d60eb189d63118c944493807e20932",
+        "sha256": "7a0597cda0305018df7062681e8cb2de6525effef58007121fbe3c863b823d98"
+      },
+      "state": "preparing",
+      "target_digest": "6d986972adb0342995175039ffd6dccd151652d1ccf40050a7fa5889304e2692"
+    }
+  }
 }
