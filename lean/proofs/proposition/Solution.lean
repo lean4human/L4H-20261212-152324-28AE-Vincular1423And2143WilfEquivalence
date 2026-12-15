@@ -8,12 +8,16 @@ open D5.S3.Combinatorics.Permutation.SemiBaxter.AdjacentSwap
 
 private theorem avoids1423_iff {n : ℕ} (π : Equiv.Perm (Fin n)) :
     (¬ containsVincular1423 π) ↔ Avoids1423 π := by
-  first
-  | rfl
-  | constructor <;> intro h occurrence <;> apply h <;>
-      rcases occurrence with ⟨a, b, c, d, order⟩ <;>
-      refine ⟨a, b, c, d, ?_⟩ <;>
-      simp only [Fin.lt_def, Fin.ext_iff] at * <;> omega
+  unfold containsVincular1423 Avoids1423 Insertion.Contains1423 Insertion.Occurrence
+  apply not_congr
+  constructor
+  · rintro ⟨a, b, c, d, _, hbc, hcd, hadj, hac, hcdVal, hdb⟩
+    exact ⟨a, b, c, d, hadj.symm, hbc, hcd, hac, hcdVal, hdb⟩
+  · rintro ⟨a, b, c, d, hadj, hbc, hcd, hac, hcdVal, hdb⟩
+    have hab : a < b := by
+      change a.val < b.val
+      omega
+    exact ⟨a, b, c, d, hab, hbc, hcd, hadj.symm, hac, hcdVal, hdb⟩
 
 private def permutationWord {n : ℕ} (π : Equiv.Perm (Fin n)) : List ℕ :=
   List.ofFn fun i => (π i).val + 1
@@ -28,9 +32,11 @@ private theorem permutationWord_getElem {n : ℕ} (π : Equiv.Perm (Fin n)) {i :
       (π ⟨i, by simpa only [permutationWord_length] using hi⟩).val + 1 :=
   List.getElem_ofFn hi
 
-private theorem permutationWord_getElem? {n : ℕ} (π : Equiv.Perm (Fin n)) {i : ℕ}
-    (hi : i < n) : (permutationWord π)[i]? = some ((π ⟨i, hi⟩).val + 1) := by
-  rw [permutationWord, List.getElem?_ofFn, dif_pos hi]
+private theorem permutationWord_getD {n : ℕ} (π : Equiv.Perm (Fin n)) (i : Fin n) :
+    (permutationWord π).getD i.val 0 = (π i).val + 1 := by
+  rcases i with ⟨i, hi⟩
+  rw [List.getD_eq_getElem?_getD, permutationWord, List.getElem?_ofFn, dite_eq_left hi,
+    Option.getD_some]
 
 private theorem permutationWord_perm {n : ℕ} (π : Equiv.Perm (Fin n)) :
     (permutationWord π).Perm (List.range' 1 n) := by
@@ -92,28 +98,28 @@ private noncomputable def permutationWordEquiv (n : ℕ) :
 
 private theorem contains2143_word_iff {n : ℕ} (π : Equiv.Perm (Fin n)) :
     containsVincular2143 π ↔ ContainsV2143 (permutationWord π) := by
+  unfold containsVincular2143 ContainsV2143
   constructor
-  · rintro ⟨a, b, c, d, hab, hbc, hcd, hadj, hba, had, hdc⟩
-    have ha := a.isLt
-    have hb := b.isLt
-    have hc := c.isLt
-    have hd := d.isLt
-    simp only [Fin.lt_def] at hab hbc hcd hba had hdc
-    refine ⟨a.val, b.val, d.val, ?_⟩
-    simp (disch := assumption) only [← hadj, permutationWord_length,
-      List.getD_eq_getElem?_getD, List.getElem!_eq_getElem?_getD,
-      permutationWord_getElem?, permutationWord_getElem, Option.getD_some] <;> omega
-  · rintro ⟨i, j, k, occurrence⟩
-    simp only [permutationWord_length] at occurrence
-    have hk : k < n := by omega
-    have hjNext : j + 1 < n := by omega
-    have hj : j < n := by omega
+  · rintro ⟨a, b, c, d, hab, _, hcd, hadj, hba, had, hdc⟩
+    simp only [Fin.lt_def] at hab hcd hba had hdc
+    refine ⟨a.val, b.val, d.val, hab, ?_, ?_, ?_⟩
+    · simpa only [← hadj] using hcd
+    · simpa only [permutationWord_length] using d.isLt
+    · rw [← hadj, permutationWord_getD π a, permutationWord_getD π b,
+        permutationWord_getD π c, permutationWord_getD π d]
+      exact ⟨Nat.add_lt_add_right hba 1, Nat.add_lt_add_right had 1,
+        Nat.add_lt_add_right hdc 1⟩
+  · rintro ⟨i, j, k, hij, hjk, hk, hji, hik, hkj⟩
+    rw [permutationWord_length] at hk
     have hi : i < n := by omega
-    simp (disch := assumption) only [List.getD_eq_getElem?_getD,
-      List.getElem!_eq_getElem?_getD, permutationWord_getElem?, permutationWord_getElem,
-      Option.getD_some] at occurrence
-    refine ⟨⟨i, hi⟩, ⟨j, hj⟩, ⟨j + 1, hjNext⟩, ⟨k, hk⟩, ?_⟩
-    simp only [Fin.lt_def] <;> omega
+    have hj : j < n := by omega
+    have hjNext : j + 1 < n := by omega
+    rw [permutationWord_getD π ⟨j, hj⟩, permutationWord_getD π ⟨i, hi⟩] at hji
+    rw [permutationWord_getD π ⟨i, hi⟩, permutationWord_getD π ⟨k, hk⟩] at hik
+    rw [permutationWord_getD π ⟨k, hk⟩, permutationWord_getD π ⟨j + 1, hjNext⟩] at hkj
+    exact ⟨⟨i, hi⟩, ⟨j, hj⟩, ⟨j + 1, hjNext⟩, ⟨k, hk⟩,
+      hij, Nat.lt_succ_self j, hjk, rfl, Nat.lt_of_add_lt_add_right hji,
+      Nat.lt_of_add_lt_add_right hik, Nat.lt_of_add_lt_add_right hkj⟩
 
 private noncomputable def avoider2143Equiv (n : ℕ) :
     {π : Equiv.Perm (Fin n) // ¬ containsVincular2143 π} ≃ ↥(avoiding ContainsV2143 n) :=
